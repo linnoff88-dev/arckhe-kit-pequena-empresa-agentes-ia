@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(rm *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(sudo *)",
+      "Read(**/*senha*)",
+      "Read(**/.env*)",
+      "Edit(.claude/**)"
+    ]
+  }
+}

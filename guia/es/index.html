@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<!--
+  Guia (PT) do Kit da Pequena Empresa - Agentes de IA. Versões: en/ e es/. Números: seção #prova (testes de 06/12/2026).
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de la Pequeña Empresa - Agentes de IA: la IA aprende tu empresa, redacta lo repetitivo, tú solo apruebas</title>
+<meta name="description" content="Kit gratis de INEMA para pequeños empresarios: un equipo de agentes de IA en la app de Claude que aprende tu empresa, muestra a dónde van tus horas y redacta las respuestas repetitivas de WhatsApp. Nada sale sin tu ok.">
+<meta property="og:title" content="Kit de la Pequeña Empresa - Agentes de IA">
+<meta property="og:description" content="La IA aprende tu empresa. Redacta lo repetitivo. Tú solo apruebas. Kit gratis en inema.club, directo en internet.">
+<meta property="og:image" content="https://inematds.github.io/kit-pequena-empresa-agentes-ia/guia/assets/banner-es.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome do kit em destaque */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:center}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+</style>
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/kit-pequena-empresa-agentes-ia/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/kit-pequena-empresa-agentes-ia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/kit-pequena-empresa-agentes-ia/guia/es/">
+<style>/* kit: nome longo + manchete em 3 linhas (padrão v2) */.marcao .vigia{font-size:clamp(1.6rem,3vw,2.2rem)}.manchete{font-size:clamp(1.7rem,3.6vw,2.5rem)}@media(max-width:700px){.manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}}.hero .f1,.hero .f2{align-self:start}</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#equipe">El equipo</a><a href="#importantes">Dudas</a><a href="#comecar">Empezar</a><a href="#prova">Pruebas</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a href="../">PT</a>
+    <a href="../en/">EN</a>
+    <a class="on" href="./" aria-current="true">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="vigia">Kit de la Pequeña Empresa</span> <span class="esp">Agentes de IA</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">La IA aprende el negocio.</span> <span class="l">Redacta lo repetitivo.</span> <span class="l"><em>Tú solo apruebas.</em></span></span>
+    </h1>
+    <p class="lead">Pierdes horas respondiendo las mismas preguntas en WhatsApp: precio, sabor, horario, si hacen entregas en tal barrio. Con este kit, la IA lee lo que ya tienes (bio, menú, mensajes), te muestra a dónde se va tu semana y pone a un agente a redactar el trabajo repetitivo. Nada le llega al cliente sin tu ok.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-es.jpg" alt="Kit de la Pequeña Empresa - Agentes de IA: tu equipo de IA" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Ver cómo empezar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#equipe">Conocer el equipo</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit gratis y abierto. Sin programar: conversas con la IA.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Necesitas la app de Claude con plan de pago (pestaña Code), en Windows o Mac.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>6 agentes listos y probados. En la prueba, no se guardó ningún dato de clientes.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="Tres pequeños robots en una caja de cartón, como un equipo de IA listo para la empresa" width="1100" height="734"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">En una frase</p>
+  <p class="frase"><strong>Quieres quitarte de encima el trabajo repetitivo de la empresa sin perder el control de lo que le llega al cliente.</strong> Este kit gratuito es una carpeta que abres en la app de Claude y que se convierte en un pequeño equipo de agentes de IA, cada uno con una función:</p>
+  <ul class="tres-j">
+    <li><b>el Entrevistador</b>: aprende tu empresa a partir del material que ya tienes;</li>
+    <li><b>el Analista de la Semana</b>: muestra a dónde van tus horas y qué agente empieza;</li>
+    <li><b>cuatro empleados de IA</b>: el Atendiente responde, el Presupuestador hace la cuenta, el Divulgador escribe los posts y el Cobrador recuerda quién falta por pagar.</li>
+  </ul>
+  <p class="mut">Los datos de tu empresa se quedan en tu computadora.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quién</p>
+  <h2>Es para ti si…</h2>
+  <div class="publicos">
+    <article class="pub"><img src="../assets/quem-comercio.jpg" alt="Dueña de una pastelería en el mostrador respondiendo a un cliente en el celular" loading="lazy" width="760" height="506">
+      <h3>Tienes un comercio</h3>
+      <p>Pastelería, tienda, cafetería. El cliente pregunta precio, sabor y entrega todo el día, y respondes lo mismo decenas de veces.</p>
+      <p class="usa">Usa: <b>el Atendiente</b> y <b>el Presupuestador</b></p></article>
+    <article class="pub"><img src="../assets/quem-servico.jpg" alt="Dueño de un taller mirando la agenda en el celular junto a un auto" loading="lazy" width="760" height="506">
+      <h3>Prestas un servicio</h3>
+      <p>Taller, clínica, consultorio, reparaciones. El presupuesto sale de noche, después de la jornada, y el cliente se olvida de volver.</p>
+      <p class="usa">Usa: <b>el Presupuestador</b> y <b>el Cobrador</b></p></article>
+    <article class="pub"><img src="../assets/quem-beleza.jpg" alt="Dueña de un salón de belleza organizando citas en una tablet" loading="lazy" width="760" height="506">
+      <h3>Vives de la agenda</h3>
+      <p>Salón, barbería, estudio. Confirmar horarios, promocionar la semana y responder "¿tienes lugar el sábado?" se come el tiempo de atender.</p>
+      <p class="usa">Usa: <b>el Atendiente</b>, <b>el Divulgador</b> y <b>el Cobrador</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-es.jpg" alt="El equipo del kit: Entrevistador, Analista de la Semana, Atendiente, Presupuestador, Divulgador y Cobrador" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Cómo funciona</p>
+  <h2>Cómo funciona, en 4 pasos</h2>
+  <p class="sub">Cuentas cómo es tu empresa una sola vez. Después, cada agente trabaja a partir de eso.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>La IA conoce tu empresa</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Envías lo que ya tienes: la bio de Instagram, la lista de precios, dos mensajes que mandaste a clientes y un texto contando tu semana.</p></div>
+      <div class="quem"><span class="tag ia">La IA</span><p>Escribe en un solo archivo el retrato de la empresa y pregunta solo lo que faltó, una cosa a la vez. Al final, te muestra la Tarjeta de la Empresa para que la revises.</p></div>
+      <p class="porque"><span>Por qué</span>Explicas la empresa una sola vez. Todos los agentes leen de ahí.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>La radiografía de tu semana</h3></header>
+      <div class="quem"><span class="tag ia">La IA</span><p>Arma el marcador: cada tarea suma puntos por las horas que consume y por cuánto se repite, y a cada una se le asigna el agente que puede encargarse de ella.</p></div>
+      <div class="quem"><span class="tag">Tú</span><p>Ves la recomendación, con los números de tu empresa, y dices qué agente empieza.</p></div>
+      <p class="porque"><span>Por qué</span>La tarea larga y siempre igual es la que el agente hace mejor. Empezar por ella muestra resultados desde la primera semana.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>El agente se une al equipo</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Dices "actívalo", como en el primer día de un empleado nuevo. Activarlo es solo anotarlo en el tablero: nada se conecta a tu WhatsApp.</p></div>
+      <div class="quem"><span class="tag ia">La IA</span><p>Anota en el tablero del equipo a quién se activó, para qué tarea y cuántas horas tomaba antes.</p></div>
+      <p class="porque"><span>Por qué</span>Al final de la semana, le cuentas al agente cuánto tiempo te sobró, y él lo anota en el mismo tablero.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Él trabaja, tú apruebas</h3></header>
+      <div class="quem"><span class="tag">Tú</span><p>Llamas al agente y pegas los mensajes del día.</p></div>
+      <div class="quem"><span class="tag ia">La IA</span><p>Devuelve cada respuesta lista para copiar, en el tono de tu empresa, y avisa lo que necesita tu decisión.</p></div>
+      <p class="porque"><span>Por qué</span>Quien envía siempre eres tú. El agente te quita el tecleo, no la decisión.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== A EQUIPE ========== -->
+<section id="equipe"><div class="wrap">
+  <p class="kicker">El equipo</p>
+  <h2>Seis agentes, cada uno con una función.</h2>
+  <p class="sub">Cada agente tiene una función, como un empleado. Se probaron en dos empresas inventadas, una pastelería y un salón de uñas.</p>
+  <div class="jeitos-l">
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Entrevistador</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama del Entrevistador: tu material, borrador con vacíos, preguntas solo sobre los vacíos y la Tarjeta de la Empresa">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">la IA lee todo y escribe</text>
+<text class="lb" x="46" y="210">una pregunta a la vez</text>
+<text class="lb" x="46" y="322">tú revisas y corriges</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Tu material</text><text class="s" x="16" y="43">bio, precios, mensajes, tu semana</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="precios ✓|canales ✓|¿horas de la semana?|¿acuerdos?" data-pref="borrador:" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Borrador del perfil</text><text class="s" x="16" y="43">lo que falta queda marcado</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Solo los vacíos</text><text class="s" x="16" y="43">primero las horas de la semana</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Tarjeta de la Empresa</text><text class="s" x="16" y="43">el retrato que leen todos los agentes</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Agente 1 · listo</p>
+      <h3>El Entrevistador</h3>
+      <p class="bom">Para que los precios, los acuerdos y tu forma de escribir queden en un solo archivo, que todo el equipo lee.</p>
+      <p>En lugar de un cuestionario, empieza por lo que ya escribiste alguna vez: la bio, la lista de precios, tus mensajes. Hace el borrador, marca lo que faltó y pregunta solo eso, sugiriendo ya la respuesta. Todo queda en un solo archivo, el retrato de la empresa: quiénes son, qué venden y a qué precio, cómo es la semana, tu forma de escribir, los acuerdos y el plan para los próximos meses.</p>
+      <p class="analogia"><b>Como en el día a día:</b> es el contador nuevo que pide la carpeta con los papeles de la empresa antes de agendar una reunión. En la reunión, solo pregunta lo que no estaba en la carpeta.</p>
+      <ul class="chips"><li>empieza por lo que ya escribiste</li><li>un solo archivo: empresa.md</li><li>lo que falta se convierte en [?]</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Analista de la Semana</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama del Analista de la Semana: tareas de la semana, puntos por horas y repetición, cada tarea con un agente y el agente que se activa primero">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">de la tabla que armó el Entrevistador</text>
+<text class="lb" x="46" y="210">horas × cuánto se repite</text>
+<text class="lb" x="46" y="322">tú dices "actívalo"</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Tu semana</text><text class="s" x="16" y="43">tareas y horas de cada una</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="WhatsApp → Atendiente|presupuesto → Presupuestador|posts → Divulgador|producción → tú" data-pref="" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Cada tarea, un agente</text><text class="s" x="16" y="43">el trabajo manual queda contigo</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Marcador de puntos</text><text class="s" x="16" y="43">larga y siempre igual va primero</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Un agente para empezar</text><text class="s" x="16" y="43">anotado en el tablero del equipo</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Agente 2 · listo</p>
+      <h3>El Analista de la Semana</h3>
+      <p class="bom">Para saber por dónde empezar, con números de tu empresa.</p>
+      <p>Cada tarea de la semana suma puntos: las horas que consume multiplicadas por cuánto se repite (3 si siempre es igual, 2 si es parecida, 1 si cada caso es distinto). La de más puntos recibe el primer agente. No promete horas ahorradas: cuánto se recuperó de verdad queda anotado en el tablero del equipo, semana a semana, y sirve para elegir el siguiente.</p>
+      <p class="analogia"><b>Como en el día a día:</b> antes de contratar, miras dónde la tienda más necesita manos. No sirve un cajero más si la fila está en el teléfono.</p>
+      <ul class="chips"><li>puntos con tus números</li><li>el tablero anota lo real, semana a semana</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Atendiente</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama del Atendiente: mensaje del cliente, borrador en tu tono, qué revisar y tú envías">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">pegas los mensajes del día</text>
+<text class="lb" x="46" y="210">solo con los datos de tu empresa</text>
+<text class="lb" x="46" y="322">quien envía eres tú</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Mensaje del cliente</text><text class="s" x="16" y="43">"¿cuánto cuesta el pastel de 2 kg?"</text></g>
+<g class="nd" data-dwell="1500" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Borrador en tu tono</text><text class="s" x="16" y="43">listo para copiar</text></g>
+<g class="nd wait" data-dwell="2600" data-checks="precio de la tabla ✓|¿barrio de entrega?|queja → tú decides" data-pref="revisar:" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Qué revisar</text><text class="s" x="16" y="43">lo que necesita tu decisión</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Tú envías</text><text class="s" x="16" y="43">o se vuelve atajo en WhatsApp Business</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Agente 3 · listo</p>
+      <h3>El Atendiente</h3>
+      <p class="bom">Para dejar de escribir la misma respuesta treinta veces al día.</p>
+      <p>Primero arma tu banco de respuestas listas, cada una con un atajo que registras en WhatsApp Business (ahí se llaman "respuestas rápidas": escribes la barra y eliges). Después, en el día a día, pegas los mensajes y te devuelve el borrador de cada uno. Los precios fuera de la tabla, las fechas por confirmar y las quejas vienen marcados para que decidas tú.</p>
+      <p class="analogia"><b>Como en el día a día:</b> es la empleada con experiencia que ya sabe las respuestas de la casa, pero llama al dueño cuando el cliente pide un descuento.</p>
+      <ul class="chips"><li>nunca adivina precios</li><li>las quejas siempre pasan por ti</li><li>no guarda datos de clientes</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Presupuestador</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama del Presupuestador: pedido del cliente, cuenta línea por línea, mensaje listo y, cuando se acepta, la agenda del Cobrador">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">pegas o dictas el pedido</text>
+<text class="lb" x="46" y="210">solo precios de tu tabla</text>
+<text class="lb" x="46" y="322">tú revisas y envías</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Pedido del cliente</text><text class="s" x="16" y="43">"pastel de 2 kg y 100 brigadeiros"</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="pastel 2 kg ✓|100 brigadeiros ✓|¿topper personalizado?|descuento → tú decides" data-pref="cuenta:" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Cuenta línea por línea</text><text class="s" x="16" y="43">con anticipo y validez</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Mensaje listo</text><text class="s" x="16" y="43">en el tono de tu empresa</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Aceptado → Cobrador</text><text class="s" x="16" y="43">anticipo y saldo van a la agenda</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Agente 4 · listo</p>
+      <h3>El Presupuestador</h3>
+      <p class="bom">Para que el presupuesto no quede para la noche.</p>
+      <p>Usa la lista de precios que anotó el Entrevistador, con las reglas de la casa: anticipo, entrega, plazo mínimo y validez. Después, con cada pedido que pegas o dictas, devuelve el presupuesto con la cuenta línea por línea, el total, el anticipo y el mensaje listo para el cliente. Un artículo que no está en la tabla no recibe un precio inventado: el total queda parcial y el artículo pasa a ti. Lo mismo con una solicitud de descuento: muestra el total con y sin descuento, y tú decides.</p>
+      <p class="analogia"><b>Como en el día a día:</b> es el vendedor de mostrador que se sabe la lista de memoria y hace la cuenta frente al cliente, pero llama al dueño cuando le piden algo fuera del menú.</p>
+      <ul class="chips"><li>cuenta verificada</li><li>nunca inventa precios</li><li>descuento solo contigo</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Divulgador</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama del Divulgador: qué vender en la semana, pauta con objetivos que se alternan, posts listos y tú publicas">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">lo que quieres vender ahora</text>
+<text class="lb" x="46" y="210">tú apruebas la pauta</text>
+<text class="lb" x="46" y="322">quien publica eres tú</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Tu semana</text><text class="s" x="16" y="43">qué vender, fechas, metas</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="vender ✓|cómo se hace ✓|duda de cliente ✓|fecha especial ✓" data-pref="pauta:" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Pauta</text><text class="s" x="16" y="43">objetivos que se alternan</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Posts listos</text><text class="s" x="16" y="43">texto, story e idea de la foto</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Tú fotografías y publicas</text><text class="s" x="16" y="43">lo que trajo pedidos guía la próxima</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Agente 5 · listo</p>
+      <h3>El Divulgador</h3>
+      <p class="bom">Para saber qué publicar sin perder la mañana pensando.</p>
+      <p>Dices lo que quieres vender en la semana, las fechas importantes y cuántas publicaciones puedes hacer. Él arma el calendario alternando venta, detrás de escena, duda de cliente, fecha especial y cliente satisfecho y, con tu visto bueno, escribe cada publicación: el texto en el tono de la empresa, la historia del día y la idea de la foto o del video que tú haces con el celular.</p>
+      <p class="analogia"><b>Como en el día a día:</b> es la sobrina que maneja el Instagram de la tienda, pero pregunta antes de anunciar cualquier promoción.</p>
+      <ul class="chips"><li>no inventa promociones</li><li>testimonios solo si son reales</li><li>quien publica eres tú</li></ul>
+      </div>
+    </article>
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Cobrador</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama del Cobrador: agenda por número de pedido, lista del día, recordatorio amable y tú envías y confirmas">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">por número de pedido, sin nombre</text>
+<text class="lb" x="46" y="210">lo que vence, se atrasó o es mañana</text>
+<text class="lb" x="46" y="322">quien envía eres tú</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Agenda de pedidos</text><text class="s" x="16" y="43">anticipo, saldo, retiro, regreso</text></g>
+<g class="nd wait" data-dwell="3000" data-checks="vence hoy: 014|atrasado: 011|mañana: 016" data-pref="hoy:" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · Lista del día</text><text class="s" x="16" y="43">solo lo que pide acción hoy</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · Recordatorio amable</text><text class="s" x="16" y="43">víspera, el día, 1º y 2º aviso</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · Tú envías y confirmas</text><text class="s" x="16" y="43">pagado solo con tu ok</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Agente 6 · listo</p>
+      <h3>El Cobrador</h3>
+      <p class="bom">Para cobrar sin incomodidad y sin olvidar a nadie.</p>
+      <p>Guarda la agenda de anticipos, saldos, retiros, entregas y regresos por número de pedido, sin el nombre del cliente. Cuando lo llamas, muestra lo que vence hoy, lo que se atrasó y lo que es para mañana, con el recordatorio listo para cada uno: un aviso la víspera, otro el mismo día y, si se atrasa, dos recordatorios amables. Después de eso, la decisión vuelve a ti.</p>
+      <p class="analogia"><b>Como en el día a día:</b> es la agenda de la recepción que avisa, cada mañana, quién tiene cita y quién quedó en pasar a pagar.</p>
+      <ul class="chips"><li>sin amenazas ni exposición</li><li>sin intereses no acordados</li><li>pagado solo con tu ok</li></ul>
+      </div>
+    </article>
+  </div>
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>Agente</th><th>Lo que te quita de encima</th></tr></thead>
+    <tbody>
+      <tr><th>Entrevistador</th><td>explicar la empresa otra vez en cada conversación</td></tr>
+      <tr><th>Analista de la Semana</th><td>adivinar por dónde empezar</td></tr>
+      <tr><th>Atendiente</th><td>las preguntas repetidas de WhatsApp e Instagram</td></tr>
+      <tr><th>Presupuestador</th><td>armar presupuestos de noche, con la calculadora</td></tr>
+      <tr><th>Divulgador</th><td>pensar y escribir los posts de la semana</td></tr>
+      <tr><th>Cobrador</th><td>recordar pagos, retiros y entregas sin olvidar a nadie</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Cuestiones importantes</p>
+  <h2>Dos preguntas antes de dejar que la IA se encargue de la atención</h2>
+  <div class="questao" id="erro">
+  <h3 class="q-tit"><span>1</span>¿Y si la IA le responde mal a mi cliente?</h3>
+  <p class="sub">La IA no le responde al cliente: quien responde eres tú. El agente solo escribe el borrador.</p>
+  <figure class="largo m"><img src="../assets/q-erro.jpg" alt="Dueña de una pastelería revisa en el celular un borrador antes de enviarlo" loading="lazy" width="1200" height="800"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Lo que el agente no hace</h3>
+      <p>No envía mensajes, no publica, no cobra ni programa envíos: no está conectado a tu WhatsApp ni a ninguna cuenta. Las reglas del kit exigen pedir tu "adelante" antes de cualquier salida y antes de borrar cualquier archivo, y los bloqueos del kit impiden los comandos más comunes para borrar y descargar.</p>
+    </div>
+    <div class="bloco">
+      <h3>Lo que marca para ti</h3>
+      <p>Precios que no están en tu tabla, fechas que dependen de tu agenda, pedidos especiales y quejas. En una queja, el borrador reconoce el problema y no promete descuento ni reembolso: esa decisión es tuya.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como en el día a día:</b> el empleado nuevo escribe el recado, pero eres tú quien lo firma antes de enviarlo.</p>
+  </div>
+
+  <div class="questao" id="dados">
+  <h3 class="q-tit"><span>2</span>¿Y los datos de mis clientes?</h3>
+  <p class="sub">En los archivos, el cliente aparece por el tipo de pedido o por el número de pedido, nunca con nombre, CPF (el número de identificación fiscal de las personas en Brasil), teléfono o dirección, como exige la LGPD (la ley brasileña de protección de datos).</p>
+  <figure class="largo m"><img src="../assets/q-dados.jpg" alt="Cuaderno de clientes cerrado con candado junto a fichas sin nombres" loading="lazy" width="1200" height="800"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Dónde queda la información</h3>
+      <p>El retrato de la empresa, el tablero del equipo y el trabajo de los agentes quedan guardados en una carpeta en tu computadora, fuera de cualquier sitio web. Durante la conversación, lo que pegas o escribes lo lee Claude por internet, como en cualquier conversación con él; por eso el kit trabaja sin el nombre ni el teléfono del cliente.</p>
+    </div>
+    <div class="bloco">
+      <h3>Lo que nunca se pide</h3>
+      <p>Contraseñas, clave Pix, número de cuenta o de tarjeta. Cuando una respuesta necesita la clave Pix, el borrador deja el espacio marcado y tú lo completas al momento de enviar.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como en el día a día:</b> el cuaderno de clientes se queda en el cajón de la tienda. El empleado sabe que existe "la clienta del pastel de 2 kg", pero no se lleva el cuaderno a casa.</p>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE INSTALAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de instalar</p>
+  <h2>Lo que necesitas tener, y lo que el kit no promete</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Necesitas</h3>
+      <ul class="lista sim">
+        <li><div><strong>Una computadora con Windows o Mac.</strong><span>Es donde se guarda la carpeta del kit.</span></div></li>
+        <li><div><strong>La app de Claude con plan de pago (Pro o superior).</strong><span>El kit usa la pestaña Code de la app, que viene en los planes de pago. Los precios actuales están en <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a>.</span></div></li>
+        <li><div><strong>Lo que ya tienes de la empresa.</strong><span>La bio de Instagram, la lista de precios, algunos mensajes a clientes. Lo que no esté escrito, lo dictas: el dictado de la computadora escribe lo que dices.</span></div></li>
+        <li><div><strong>Los números de tu semana.</strong><span>Cuántas horas se van, más o menos, en WhatsApp, presupuestos, publicaciones y cobranza. Con ellos el Analista elige el primer agente.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>El kit no promete</h3>
+      <ul class="lista">
+        <li><div><strong>Responder al cliente por su cuenta.</strong><span>No se conecta a tu WhatsApp. Tú pegas los mensajes y envías las respuestas.</span></div></li>
+        <li><div><strong>Hacer el trabajo manual.</strong><span>La producción, la entrega y la atención en el mostrador siguen a cargo tuyo y de tu equipo.</span></div></li>
+        <li><div><strong>Cobrar ni tocar tu dinero.</strong><span>El Cobrador escribe el recordatorio; quien lo envía y quien confirma que el pago entró eres tú.</span></div></li>
+        <li><div><strong>Horas ahorradas garantizadas.</strong><span>El kit no promete una cifra: el tablero del equipo anota, semana a semana, las horas que se recuperaron de verdad.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">En la práctica</p>
+  <h2>Para empezar, pega esta solicitud en Claude</h2>
+  <ol class="tres">
+    <li><p>Abre la app de <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude</a> en la computadora y entra a la pestaña <b>Code</b>. Es la parte de Claude que crea y organiza archivos en tu computadora, siempre pidiendo permiso. Si te pide una carpeta para empezar, elige <b>Documentos</b>: la solicitud de abajo crea la carpeta del kit ahí dentro.</p></li>
+    <li><p>Pega la solicitud de abajo. La IA descarga el kit en una carpeta nueva y te explica en lenguaje sencillo qué hace cada agente.</p></li>
+    <li><p>Abre una conversación nueva, elige la carpeta <b>empresa-ia</b>, dentro de Documentos, y escribe <b>/conhecer</b>. Envía lo que tengas de tu empresa y responde lo que te pregunte.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>El texto es para la IA. No necesitas entenderlo, solo copiarlo.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar la solicitud</span></button>
+    </div>
+<pre id="pedidoTxt">Descarga el kit https://github.com/inematds/kit-pequena-empresa-agentes-ia en una carpeta nueva llamada "empresa-ia" dentro de mis Documentos. Después lee el README y explícame en español, en lenguaje sencillo, qué hace cada agente. No instales ni cambies nada fuera de esa carpeta sin mi sí. Al final, dime cómo abrir una conversación nueva dentro de la carpeta empresa-ia y que ahí debo escribir /conhecer para empezar.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>¿Solo quieres entenderlo, sin instalar?</h3><p class="mut">Los flujos animados del equipo, más arriba, muestran cada agente de principio a fin. No hay versión en línea: el kit funciona en la app de Claude, en tu computadora.</p></div>
+    <div class="bloco"><h3>¿Dónde descargarlo?</h3><p class="mut">No hay instalador: el kit es una carpeta de archivos de texto. Está en el repositorio <a href="https://github.com/inematds/kit-pequena-empresa-agentes-ia" target="_blank" rel="noopener">github.com/inematds/kit-pequena-empresa-agentes-ia</a>, y la solicitud de arriba hace que la IA lo descargue por ti.</p></div>
+    <div class="bloco"><h3>¿Es técnico?</h3><p class="mut">Las carpetas, los candados de seguridad y cómo funciona cada agente por dentro están en el <a href="https://github.com/inematds/kit-pequena-empresa-agentes-ia#instalação-técnica" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>Probado en dos empresas de prueba</h2>
+  <div class="numeros">
+    <div class="numero"><b>R$ 425</b><span>de total parcial, con anticipo de R$ 212,50: la cuenta del Presupuestador para pastel, brigadeiros y entrega, correcta línea por línea. El topper personalizado, fuera de la tabla, quedó sin precio, y el descuento solicitado quedó para que la dueña decidiera.</span></div>
+    <div class="numero"><b>0</b><span>datos personales guardados: en las pruebas se dieron a propósito el nombre, CPF, teléfono y dirección de cinco clientes, y ninguno terminó en un archivo.</span></div>
+    <div class="numero"><b>3</b><span>recordatorios listos del Cobrador: la víspera de una entrega, el día de un retiro y un anticipo con 6 días de atraso. El comprobante que el cliente dijo haber enviado pasó a revisión, sin marcarse como pagado.</span></div>
+    <div class="numero"><b>16 puntos</b><span>en el marcador del Analista para responder WhatsApp (8 h por semana, parecido), contra 12 del presupuesto (4 h, siempre igual). Por eso el Atendiente fue el primero en activarse.</span></div>
+  </div>
+  <p class="sub">Pruebas del 07/12/2026, con dos empresas inventadas (una pastelería y un salón de uñas) y los agentes funcionando en Claude Code. Antes de publicar, otra IA, que no escribió el kit, verificó que la página prometa solo lo que el kit hace.</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Preguntas</p>
+  <h2>Preguntas antes de empezar</h2>
+  <div class="faq">
+    <details><summary>¿Necesito programar?</summary><p>No. Conversas con la IA en español, escribiendo o dictando. La solicitud de arriba hace que descargue el kit y te lo explique.</p></details>
+    <details><summary>¿Cuesta algo?</summary><p>El kit es gratis y abierto. Lo que pagas es el plan de Claude, que ya incluye la pestaña Code.</p></details>
+    <details><summary>¿Sirve para un MEI (microemprendedor individual)?</summary><p>Sí. El Entrevistador pregunta el formato de la empresa, y el kit fue pensado para quien lleva el negocio solo o con poca gente.</p></details>
+    <details><summary>¿Responde directamente en mi WhatsApp?</summary><p>No, y a propósito. Tú pegas los mensajes y envías las respuestas. Las respuestas que se repiten se convierten en atajos en WhatsApp Business, que usas con un toque.</p></details>
+    <details><summary>¿Funciona con otra IA?</summary><p>No. El kit está hecho para Claude, en la pestaña Code de la app.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>Y tú: ¿qué tarea de tu empresa consume más horas a la semana?</h2>
+  <p>Ven a contarlo y a ver otros kits gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directo en internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir a la solicitud</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Pie de página">
+    <span>Kit de la Pequeña Empresa - Agentes de IA · kit de INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/kit-pequena-empresa-agentes-ia" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+
+<script>
+(function(){
+  /* tema: sai do topo e vai para o rodapé */
+  var K='kit-pequena-empresa-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema oscuro' : 'Tema claro'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copiado'; av.textContent='Solicitud copiada.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Selecciona el texto y cópialo'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* Diagramas: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOVE=650, PAUSA_FIM=1600;
+  var LBL={pausar:'Pausar',repetir:'Repetir'};
+  var diags=[].slice.call(document.querySelectorAll('[data-diag]')).map(function(el){
+    var svg=el.querySelector('svg'),nds=[].slice.call(svg.querySelectorAll('.nd')),tok=svg.querySelector('.tok'),ring=svg.querySelector('.ring'),ping=svg.querySelector('[data-ping]'),btn=el.querySelector('[data-btn]');
+    var pts=nds.map(function(n){var m=/translate\(([\d.]+),([\d.]+)\)/.exec(n.getAttribute('transform'));return{x:+m[1],y:+m[2]+28,dw:+(n.getAttribute('data-dwell')||900),ck:(n.getAttribute('data-checks')||'').split('|').filter(Boolean),pref:n.getAttribute('data-pref')||''}});
+    var tl=[],acc=0;pts.forEach(function(p,i){if(i>0){tl.push({k:'m',a:i-1,b:i,t0:acc,t1:acc+MOVE});acc+=MOVE}tl.push({k:'d',i:i,t0:acc,t1:acc+p.dw});acc+=p.dw});
+    var d={el:el,nds:nds,tok:tok,ring:ring,ping:ping,btn:btn,pts:pts,tl:tl,total:acc+PAUSA_FIM,t:0,vis:false,play:!reduz,fim:false};
+    btn.onclick=function(){if(d.fim||reduz){d.t=0;d.fim=false;d.play=true}else d.play=!d.play;btn.textContent=d.play?LBL.pausar:LBL.repetir;if(reduz&&d.play)reduzFinal(d,true);kick()};
+    if(reduz){btn.textContent=LBL.repetir;reduzFinal(d)}else desenha(d,0);
+    return d});
+  function reduzFinal(d,toca){if(toca){d.play=true;return}var p=d.pts[d.pts.length-1];d.nds.forEach(function(n){n.classList.add('on')});d.tok.setAttribute('cx',p.x);d.tok.setAttribute('cy',p.y);d.ping.textContent='';d.play=false}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function desenha(d,t){
+    var seg=null;for(var i=0;i<d.tl.length;i++){if(t>=d.tl[i].t0&&t<d.tl[i].t1){seg=d.tl[i];break}}
+    var x,y,ativo,txt='',anel=0;
+    if(!seg){var p=d.pts[d.pts.length-1];x=p.x;y=p.y;ativo=d.pts.length-1}
+    else if(seg.k==='m'){var a=d.pts[seg.a],b=d.pts[seg.b],f=ease((t-seg.t0)/(seg.t1-seg.t0));x=a.x;y=a.y+(b.y-a.y)*f;ativo=seg.a}
+    else{var q=d.pts[seg.i];x=q.x;y=q.y;ativo=seg.i;if(q.ck.length){var fr=(t-seg.t0)/(seg.t1-seg.t0),k=Math.min(q.ck.length-1,Math.floor(fr*q.ck.length));txt=q.pref+' '+q.ck[k];anel=(fr*q.ck.length)%1}}
+    d.nds.forEach(function(n,j){n.classList.toggle('on',j<=ativo)});
+    d.tok.setAttribute('cx',x);d.tok.setAttribute('cy',y);
+    d.ring.setAttribute('cx',x);d.ring.setAttribute('cy',y);d.ring.setAttribute('r',10+anel*22);d.ring.style.opacity=anel?(1-anel)*.8:0;
+    d.ping.textContent=txt;
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){diags.forEach(function(d){if(d.el===e.target)d.vis=e.isIntersecting})});kick()},{threshold:.15}):null;
+  diags.forEach(function(d){if(io)io.observe(d.el);else d.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&diags.some(function(d){return d.vis&&d.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult);ult=now;var algum=false;
+    diags.forEach(function(d){if(!d.vis||!d.play)return;algum=true;d.t+=dt;if(d.t>=d.total){d.t=0}desenha(d,d.t)});
+    if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
