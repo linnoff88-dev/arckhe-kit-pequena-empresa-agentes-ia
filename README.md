@@ -1,6 +1,6 @@
 # Kit da Pequena Empresa - Agentes de IA
 
-[![Kit da Pequena Empresa - Agentes de IA](guia/assets/banner.jpg)](https://inematds.github.io/kit-pequena-empresa-agentes-ia/guia/)
+[![Kit da Pequena Empresa - Agentes de IA](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-kit-pequena-empresa-agentes-ia/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -17,14 +17,14 @@ pagamento, retirada e entrega). Nada sai para o cliente sem o seu ok, e os dados
 
 ## 📖 Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/kit-pequena-empresa-agentes-ia/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-kit-pequena-empresa-agentes-ia/guia/**
 
 ## Começar: cole este pedido no Claude
 
 Abra o app do Claude no computador, entre na aba **Code** e cole:
 
 ```
-Baixe o kit https://github.com/inematds/kit-pequena-empresa-agentes-ia para uma pasta nova chamada "empresa-ia" nos meus Documentos. Depois leia o README e me explique, em linguagem simples, o que cada agente faz. Não instale nem mude nada fora dessa pasta sem o meu sim. No fim, me diga como abrir uma conversa nova dentro da pasta empresa-ia e que lá eu devo digitar /conhecer para começar.
+Baixe o kit https://github.com/linnoff88-dev/arckhe-kit-pequena-empresa-agentes-ia para uma pasta nova chamada "empresa-ia" nos meus Documentos. Depois leia o README e me explique, em linguagem simples, o que cada agente faz. Não instale nem mude nada fora dessa pasta sem o meu sim. No fim, me diga como abrir uma conversa nova dentro da pasta empresa-ia e que lá eu devo digitar /conhecer para começar.
 ```
 
 ## A equipe
@@ -43,7 +43,7 @@ Baixe o kit https://github.com/inematds/kit-pequena-empresa-agentes-ia para uma 
 ## Instalação técnica
 
 **Pré-requisitos:** app do Claude com plano pago (Pro ou acima), aba Code; Windows ou macOS. Não há instalador nem
-dependência: o kit são arquivos de texto. Para baixar à mão: `git clone https://github.com/inematds/kit-pequena-empresa-agentes-ia empresa-ia`
+dependência: o kit são arquivos de texto. Para baixar à mão: `git clone https://github.com/linnoff88-dev/arckhe-kit-pequena-empresa-agentes-ia empresa-ia`
 (ou *Code → Download ZIP* no GitHub) e abrir a pasta no Claude Code.
 
 **Arquivos**
@@ -83,4 +83,4 @@ gravados.
 - **Roadmap (trilha de estudo):** falta.
 - **Playbook (`PLAYBOOK.md`, da pasta vazia ao kit):** falta.
 
-Grátis e aberto, do [INEMA.CLUB](https://inema.club).
+Grátis e aberto, do [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-kit-pequena-empresa-agentes-ia).

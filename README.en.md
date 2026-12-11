@@ -1,6 +1,6 @@
 # Small Business Kit - AI Agents
 
-[![Small Business Kit - AI Agents](guia/assets/banner.jpg)](https://inematds.github.io/kit-pequena-empresa-agentes-ia/guia/)
+[![Small Business Kit - AI Agents](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-kit-pequena-empresa-agentes-ia/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -14,14 +14,14 @@ The **Interviewer** learns about your business from what you already have. The *
 
 ## 📖 User guide
 
-Full guide (landing page + step by step): **https://inematds.github.io/kit-pequena-empresa-agentes-ia/guia/**
+Full guide (landing page + step by step): **https://linnoff88-dev.github.io/arckhe-kit-pequena-empresa-agentes-ia/guia/**
 
 ## Get started: paste this request into Claude
 
 Open the Claude app on your computer, go to the **Code** tab and paste:
 
 ```
-Download the kit https://github.com/inematds/kit-pequena-empresa-agentes-ia into a new folder called "empresa-ia" in my Documents. Then read the README and explain to me, in plain language, what each agent does. Don't install or change anything outside that folder without my yes. At the end, tell me how to open a new conversation inside the empresa-ia folder, and that there I should type /conhecer to get started.
+Download the kit https://github.com/linnoff88-dev/arckhe-kit-pequena-empresa-agentes-ia into a new folder called "empresa-ia" in my Documents. Then read the README and explain to me, in plain language, what each agent does. Don't install or change anything outside that folder without my yes. At the end, tell me how to open a new conversation inside the empresa-ia folder, and that there I should type /conhecer to get started.
 ```
 
 ## The team
@@ -39,7 +39,7 @@ Download the kit https://github.com/inematds/kit-pequena-empresa-agentes-ia into
 
 ## Technical setup
 
-**Requirements:** the Claude app on a paid plan (Pro or higher) with the Code tab, on Windows or macOS. There's no installer and nothing else to install, because the kit is just text files. To download it manually, run `git clone https://github.com/inematds/kit-pequena-empresa-agentes-ia empresa-ia`
+**Requirements:** the Claude app on a paid plan (Pro or higher) with the Code tab, on Windows or macOS. There's no installer and nothing else to install, because the kit is just text files. To download it manually, run `git clone https://github.com/linnoff88-dev/arckhe-kit-pequena-empresa-agentes-ia empresa-ia`
 (or use *Code → Download ZIP* on GitHub) and open the folder in Claude Code.
 
 **Files**
@@ -79,4 +79,4 @@ Download the kit https://github.com/inematds/kit-pequena-empresa-agentes-ia into
 - **Roadmap (learning path):** not available yet.
 - **Playbook (`PLAYBOOK.md`, from empty folder to kit):** not available yet.
 
-Free and open, from [INEMA.CLUB](https://inema.club).
+Free and open, from [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-kit-pequena-empresa-agentes-ia).
